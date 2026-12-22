@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка русского правописания — настройки</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main>
+  <h1>Проверка русского правописания</h1>
+  <p class="sub">Выдели слово или текст на странице — появится результат проверки. Всё работает офлайн, ничего не отправляется в сеть.</p>
+
+  <h2>Основное</h2>
+  <div class="card">
+    <label class="item"><span><div class="t">Расширение включено</div><div class="d">Глобальный выключатель</div></span>
+      <span class="switch"><input type="checkbox" data-key="enabled"><i></i></span></label>
+    <div class="item"><span><div class="t">Когда показывать окно</div><div class="d">Вручную: горячая клавиша <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> или пункт «Проверить правописание» в контекстном меню</div></span>
+      <select data-key="mode"><option value="auto">Сразу при выделении</option><option value="manual">Только вручную</option></select></div>
+    <div class="item"><span><div class="t">Тема окна</div></span>
+      <select data-key="theme"><option value="auto">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>
+  </div>
+
+  <h2>Что считать ошибкой</h2>
+  <div class="card">
+    <label class="item"><span><div class="t">Пропускать слова ЗАГЛАВНЫМИ буквами</div><div class="d">Аббревиатуры: ВУЗ, ФСБ, МГУ</div></span>
+      <span class="switch"><input type="checkbox" data-key="ignoreUpper"><i></i></span></label>
+    <label class="item"><span><div class="t">Пропускать слова с цифрами</div><div class="d">5-летний, 2й, 3-го</div></span>
+      <span class="switch"><input type="checkbox" data-key="ignoreDigits"><i></i></span></label>
+    <label class="item"><span><div class="t">Пропускать растянутые слова</div><div class="d">Нууу, даааа, ахахаха</div></span>
+      <span class="switch"><input type="checkbox" data-key="ignoreStretched"><i></i></span></label>
+    <label class="item"><span><div class="t">«Е» вместо «Ё» — не ошибка</div><div class="d">«Елка», «все равно» не подчёркиваются</div></span>
+      <span class="switch"><input type="checkbox" data-key="ignoreYo"><i></i></span></label>
+    <label class="item"><span><div class="t">Нецензурная лексика — обычные слова</div><div class="d">Не подчёркивается и предлагается в подсказках при опечатках. Выключи — мат снова будет ошибкой</div></span>
+      <span class="switch"><input type="checkbox" data-key="profanity"><i></i></span></label>
+    <div class="item"><span><div class="t">Слов за один раз</div><div class="d">Сколько слов из выделения проверять (1–50)</div></span>
+      <input type="number" min="1" max="50" data-key="maxWords"></div>
+    <div class="item"><span><div class="t">Вариантов исправления</div><div class="d">Сколько подсказок показывать (1–10)</div></span>
+      <input type="number" min="1" max="10" data-key="maxSuggestions"></div>
+  </div>
+
+  <h2>Сайты-исключения</h2>
+  <div class="card"><div class="item col">
+    <div class="t">Не показывать окно автоматически на этих сайтах</div>
+    <div class="d">По одному адресу в строке, например <code>docs.google.com</code>. Работает и для поддоменов. Ручная проверка остаётся доступной.</div>
+    <textarea id="sites" spellcheck="false" placeholder="example.com"></textarea>
+  </div></div>
+
+  <h2>Личный словарь</h2>
+  <div class="card"><div class="item col">
+    <div class="t">Слова, которые не считаются ошибкой</div>
+    <div class="d">Имена, термины, сленг. Слово можно добавить прямо из окна проверки кнопкой «＋ в словарь».</div>
+    <div class="row"><input type="text" id="newWord" placeholder="Новое слово" autocomplete="off"><button id="addWord" class="primary">Добавить</button></div>
+    <div class="words" id="words"></div>
+    <div class="row"><button id="export">Скачать список</button><button id="import">Загрузить список</button><button id="clear" class="danger">Очистить</button><input type="file" id="file" accept=".txt,text/plain" hidden></div>
+  </div></div>
+
+  <h2>Сброс</h2>
+  <div class="card"><div class="item"><span><div class="t">Вернуть настройки по умолчанию</div><div class="d">Личный словарь не затрагивается</div></span><button id="reset" class="danger">Сбросить</button></div></div>
+</main>
+<div class="toast" id="toast"></div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../options/ui.css">
+<style>
+  body{width:320px}
+  main{padding:12px}
+  h1{font-size:15px;margin:0 0 10px}
+  .item{padding:11px 14px}
+  .row{margin:12px 0 0}
+  .row button{flex:1}
+  .hint{margin:10px 2px 0;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Проверка правописания</h1>
+  <div class="card">
+    <label class="item"><span><div class="t">Включено</div></span><span class="switch"><input type="checkbox" id="enabled"><i></i></span></label>
+    <label class="item" id="siteRow"><span><div class="t">На этом сайте</div><div class="d" id="siteName"></div></span><span class="switch"><input type="checkbox" id="site"><i></i></span></label>
+  </div>
+  <div class="row"><button id="options" class="primary">Настройки</button></div>
+  <p class="hint">Вручную: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> или контекстное меню на выделенном тексте.</p>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
