@@ -1,0 +1,25 @@
+{
+  "name": "ru-spellcheck",
+  "version": "2.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Расширение Firefox: проверка русского правописания по выделению",
+  "scripts": {
+    "build": "node tools/build-dict.mjs",
+    "test": "node --test test/*.test.mjs",
+    "lint": "web-ext lint",
+    "start": "web-ext run",
+    "pack": "npm run build && npm test && web-ext build --overwrite-dest"
+  },
+  "dependencies": {
+    "dictionary-ru": "^3.0.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "nspell": "^2.1.5",
+    "web-ext": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
